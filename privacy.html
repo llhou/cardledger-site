@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="robots" content="index,follow" />
+  <title>卡迹记账（CardLedger）隐私政策 | Privacy Policy</title>
+  <meta name="description" content="卡迹记账（CardLedger）iOS 应用官方隐私政策。本机优先、零开发者后端服务器、零广告与跨应用追踪。" />
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-subtle: #f0f3f8;
+      --border: rgba(15, 23, 42, 0.08);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --badge-green-bg: rgba(22, 163, 74, 0.12);
+      --badge-green-fg: #15803d;
+      --code-bg: rgba(15, 23, 42, 0.06);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px rgba(15, 23, 42, 0.04);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --surface: #131a26;
+        --surface-subtle: #1a2333;
+        --border: rgba(255, 255, 255, 0.09);
+        --text: #f1f5f9;
+        --text-secondary: #cbd5e1;
+        --text-muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-soft: rgba(96, 165, 250, 0.15);
+        --badge-green-bg: rgba(34, 197, 94, 0.16);
+        --badge-green-fg: #4ade80;
+        --code-bg: rgba(255, 255, 255, 0.09);
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease;
+    }
+
+    a:hover,
+    a:focus-visible {
+      border-bottom-color: currentColor;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--code-bg);
+      word-break: break-all;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 24px 16px 0;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--badge-green-bg);
+      color: var(--badge-green-fg);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4.5vw, 28px);
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pillar {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+    }
+
+    .pillar-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
+    .pillar-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card h3 {
+      margin: 16px 0 6px;
+      font-size: 15.5px;
+      color: var(--text);
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .card p:last-child,
+    .card ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .card ul {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 15px;
+    }
+
+    .card li {
+      margin-bottom: 7px;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .card li strong {
+      color: var(--text);
+    }
+
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .copy-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 13px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .copy-btn:active {
+      transform: translateY(1px);
+    }
+
+    footer {
+      max-width: 820px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    [data-lang-panel][hidden] {
+      display: none !important;
+    }
+
+    @media (max-width: 520px) {
+      .hero,
+      .card {
+        padding: 18px 16px;
+        border-radius: 15px;
+      }
+      .topbar-inner {
+        padding: 10px 14px;
+      }
+    }
+
+    @media print {
+      .topbar {
+        position: static;
+      }
+      .lang-switch,
+      .copy-btn {
+        display: none !important;
+      }
+      [data-lang-panel][hidden] {
+        display: block !important;
+        margin-top: 32px;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+      .hero,
+      .card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">卡</span>
+        <span>卡迹记账 · CardLedger</span>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="true">简体中文</button>
+        <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 简体中文版本 ==================== -->
+    <div data-lang-panel="zh">
+      <section class="hero">
+        <div class="hero-badge">本地优先 · 零开发者服务器 · 零广告追踪</div>
+        <h1>卡迹记账（CardLedger）隐私政策</h1>
+        <p class="hero-lead">
+          个人财务账单、资金账户与消费记录属于高度敏感信息。「卡迹记账」从底层采用<strong>本机优先、零开发者后端、最小必要、明示授权</strong>架构设计，默认将您的所有账本数据仅保存在您的 iPhone 本地。
+        </p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-title">零后端数据收集</div>
+            <div class="pillar-desc">开发者不设业务服务器，不上传或留存您的个人账本</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-title">免注册离线可用</div>
+            <div class="pillar-desc">无需注册账号或绑定手机号，Apple Vision 端侧离线识别</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-title">零广告与零追踪</div>
+            <div class="pillar-desc">无任何广告或行为统计 SDK（NSPrivacyTracking = false）</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-title">敏感能力默认关闭</div>
+            <div class="pillar-desc">实时定位、邮箱直连、自带密钥 AI 与 iCloud 均需主动开启</div>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item"><strong>应用名称：</strong>卡迹记账（CardLedger）</div>
+          <div class="meta-item"><strong>Bundle ID：</strong><code>com.llhou.cardledger</code></div>
+          <div class="meta-item"><strong>生效日期：</strong>2026 年 12 月 5 日</div>
+          <div class="meta-item"><strong>最近更新：</strong>2026 年 12 月 5 日</div>
+          <div class="meta-item"><strong>运营者 / 开发者：</strong><span data-bind="developerZh">卡迹记账开发者</span></div>
+          <div class="meta-item"><strong>支持邮箱：</strong><code data-bind="supportEmail">cardledger.app@outlook.com</code></div>
+          <div class="meta-item" data-icp-row hidden><strong>App 备案号：</strong><span data-bind="icpFiling"></span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">1</span>我们在您设备本地处理与存储的数据</h2>
+        <p>为提供自动记账、信用账户对账与消费统计功能，本应用会在您的 iPhone 本地沙盒（SwiftData 数据库、本机 App Group 容器 <code>group.com.cardledger.shared</code> 及自动防丢快照目录 <code>Documents/Backups/</code>）中存储以下数据：</p>
+        <ul>
+          <li><strong>账本与资金账户记录：</strong>交易明细（金额、币种、人民币折算值、交易时间、类型、商户名、商品摘要、备注、订单号及消费分类）、资金账户（发卡行编码、自定义名称、<strong>仅卡号后 4 位尾号</strong>、信用额度、账单日、还款日、礼品卡面值与成本快照）、定期订阅、分期计划、预约消费及本地学习的商户归类规则。本应用<strong>绝不要求</strong>输入完整银行卡号、CVV 安全码或取款密码。</li>
+          <li><strong>本机钥匙串（iOS Keychain）加密凭据：</strong>您主动填写的邮箱 IMAP 授权码/专用密码及第三方决策 API Key，仅加密存储在系统级 <code>Keychain</code> 中，不会以明文写入普通配置文件。</li>
+          <li><strong>支付截屏、通知文本与对账单离线识别：</strong>您通过 iOS 系统进程外选择器 <code>PhotosPicker</code> 点选的截图（<strong>无需授予整个系统相册读取权限</strong>），或通过系统「快捷指令」传入的屏幕快照、通知/短信/Wallet 文本，以及从「文件」导入的 <code>CSV</code> / <code>XLSX</code> / <code>ZIP</code> 对账单，均 <strong>100% 在您设备端</strong>通过 Apple <code>Vision</code>（<code>VNRecognizeTextRequest</code>）与本地解析器处理，原始图片与账单文件绝不上传至开发者服务器。</li>
+          <li><strong>本地提醒通知：</strong>若授予通知权限，记账确认横幅、还款日提醒与订阅/礼品卡续费预警均通过系统 <code>UNUserNotificationCenter</code> 在设备本地调度，不依赖远程推送服务器。</li>
+          <li><strong>记账质量记录与核对文件：</strong>为帮助您了解自动记账是否准确，本应用会在本机记录您对自动入账账单的修改（保留修改前系统识别的值）、删除与手动补记，并据此生成「记账准确率统计」；还会在本应用的「文稿」目录生成一份核对文件（近 90 天账单及其对应的通知、截屏识别文字与邮件原文）。上述记录与文件<strong>只保存在您的设备上</strong>，仅当您在「设置 → 记账准确率统计」中主动分享时才会离开设备；卸载本应用即一并删除。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">2</span>可选联网与系统权限功能说明</h2>
+        <p>以下功能均处于<strong>默认关闭</strong>状态，仅在您自行开启或配置后按所述严格边界运行：</p>
+
+        <h3>2.1 实时订单位置记录（可选，单次定位）</h3>
+        <ul>
+          <li><strong>触发条件：</strong>仅当您在「设置 → 实时订单位置记录」主动开启开关并授予 iOS 定位权限，且捕获到<strong>发生于 30 分钟内的实时消费</strong>（通知触发器、银行短信、Apple Wallet、轻点背面截屏快捷指令、一句话快记）时，才单次调用 <code>CoreLocation</code>（<code>requestLocation()</code>，百米级精度）及 Apple <code>MapKit</code> 反地理编码记录所在城市或商圈。</li>
+          <li><strong>严格边界：</strong>邮箱同步、邮件收据导入、相册历史截图补录与批量对账单导入<strong>绝不请求定位</strong>；本应用<strong>绝不在后台持续追踪您的移动轨迹</strong>。位置信息仅保存在本机对应交易中，可随时逐笔清除或关闭开关。</li>
+        </ul>
+
+        <h3>2.2 多邮箱 IMAP 自动同步（可选，本机 TLS 直连）</h3>
+        <ul>
+          <li><strong>手机直连架构：</strong>绑定 QQ 邮箱、Gmail、iCloud 邮箱、网易 163、Outlook 或自定义 IMAP 服务器后，您的 iPhone 将通过系统 <code>Network</code> 框架（SSL/TLS 加密端口 <code>993</code>）直接连接对应邮件服务商服务器，<strong>绝不经过任何中转代理服务器</strong>。</li>
+          <li><strong>只读最小范围：</strong>仅按电子账单、收据与订阅通知条件只读检索相关财务邮件并在本地解析去重，绝不修改、删除、发送邮件或读取无关私人通信。</li>
+        </ul>
+
+        <h3>2.3 第三方极速决策 API（可选，需明示同意并前置脱敏）</h3>
+        <ul>
+          <li><strong>明示知情同意：</strong>默认关闭。首次开启前会弹出专门的数据共享同意确认框（符合 <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener noreferrer">Apple App Review Guideline 5.1.2(i)</a>），仅在您点击同意并自行填入服务商接口与您本人的 API Key（BYOK）后生效。</li>
+          <li><strong>本机前置脱敏：</strong>发送前，本机脱敏模块（<code>PIIRedactor</code>）会自动剥离手机号、身份证件号、详细门牌地址与收货人姓名，并将银行卡号、交易单号掩码至<strong>仅保留后 4 位</strong>。</li>
+          <li><strong>直达所选服务商：</strong>脱敏摘要由您的设备直接发送至您选定的服务商（如阿里云百炼 System One、Google Gemini Decisions、TypeSafe Jev、Laya 或 OpenRouter），受其各自隐私政策约束；开发者不会接收或留存该数据。您可随时在设置中关闭并清除密钥。</li>
+        </ul>
+
+        <h3>2.4 公开识别词表、端侧模型与参考汇率请求（匿名只读）</h3>
+        <ul>
+          <li>本应用以不超过每 24 小时一次的频率发起匿名只读 <code>HTTPS GET</code> 请求，获取经 <code>Ed25519</code> 数字签名校验的公开识别词表与端侧 Core ML 模型以及公开外汇参考汇率表。此类请求仅拉取静态公开资源，<strong>不携带任何用户标识、账户信息或账单数据</strong>。</li>
+        </ul>
+
+        <h3>2.5 iCloud（CloudKit）私人账本同步（可选）</h3>
+        <ul>
+          <li>当您在支持 CloudKit 权限的版本中开启「iCloud 账本同步」或启用 iOS 系统整机备份时，数据将加密同步至您个人 Apple ID 名下的私人 iCloud 数据库（<code>CloudKit Private Database</code>），受 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple 隐私政策</a>保护，开发者无权访问。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">3</span>数据共享、转让与跨境说明</h2>
+        <ul>
+          <li><strong>不出售、不共享：</strong>开发者不收集任何个人账本数据，因此不存在向任何第三方出售、出租、共享或公开披露您个人信息的情形。</li>
+          <li><strong>App 内购买：</strong>如您购买本应用提供的付费功能，支付全程由 Apple App Store 处理，开发者不会获得您的银行卡、支付账户或 Apple 账户信息；本应用仅通过 Apple 的 StoreKit 读取购买凭证以解锁相应功能。</li>
+          <li><strong>无开发者跨境传输：</strong>本应用不会将您的个人信息上传至任何开发者境内或境外服务器。若您自行配置境外邮箱服务商或境外 AI 服务商接口，相关直连请求均由您在设备端自主发起与控制。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">4</span>您的权利：查阅、导出、撤回授权与删除</h2>
+        <ul>
+          <li><strong>随时查阅、更正与删除：</strong>可在应用内「账单」「账户」「订阅」及「本地商户记忆库」页面随时查看、编辑或滑动删除任意记录。</li>
+          <li><strong>完整数据导出：</strong>可在「设置 → 数据备份与自动防丢恢复」中一键导出完整 <code>JSON</code> 账本备份文件至「文件」或 iCloud 云盘。</li>
+          <li><strong>撤回授权与清除凭据：</strong>可随时在「设置」关闭实时位置记录、删除已绑定 IMAP 邮箱（同步销毁 <code>Keychain</code> 中的密码）、关闭极速决策 API 并清空密钥，或在 iOS「系统设置 → 隐私与安全性」撤回定位与通知权限。</li>
+          <li><strong>彻底清除数据：</strong>可在备份页删除本地历史快照，直接卸载本应用即可彻底清除本机沙盒数据库与本地配置；若曾开启 iCloud 同步，可在 iOS「设置 → Apple 账户 → iCloud → 管理储存空间」中删除本应用的云端数据。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">5</span>未成年人保护与政策更新</h2>
+        <p>本应用系个人财务记账工具，主要面向具备完全民事行为能力的成年用户，不会主动收集未成年人的个人信息。未满 14 周岁的未成年人（或所在地区法定数字同意年龄以下用户）请在监护人陪同与指导下阅读本政策并使用本应用。</p>
+        <p>当本应用的数据处理方式发生实质性变更时，我们会在应用内「设置 → 关于与隐私 → 隐私政策」及本网页同步更新「最近更新日期」，并在涉及外部数据传输的新功能启用前重新征求您的明示同意。</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">6</span>联系我们</h2>
+        <p>如您对本隐私政策、数据处理方式有任何疑问、意见、投诉或技术支持需求，可通过应用内「设置 → 关于与隐私 → 问题反馈与技术支持」或发送邮件至下方地址与我们联系，我们将在收到请求后 <strong>15 个工作日内</strong> 予以核实回复：</p>
+        <div class="contact-box">
+          <span><strong>技术支持与隐私联系邮箱：</strong><code data-bind="supportEmail">cardledger.app@outlook.com</code></span>
+          <button type="button" class="copy-btn" data-copy-email="zh">复制邮箱地址</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== English Version ==================== -->
+    <div data-lang-panel="en" hidden lang="en">
+      <section class="hero">
+        <div class="hero-badge">Local-First · Zero Developer Servers · Zero Ad Tracking</div>
+        <h1>CardLedger Privacy Policy</h1>
+        <p class="hero-lead">
+          Personal financial records are highly sensitive. <strong>CardLedger</strong> is engineered on a <strong>local-first, zero-developer-backend, least-privilege, and explicit-consent</strong> architecture—keeping your ledger on your iPhone by default.
+        </p>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-title">Zero Backend Collection</div>
+            <div class="pillar-desc">We operate no backend servers that collect or store your ledger</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-title">Offline &amp; No Sign-Up</div>
+            <div class="pillar-desc">No account required; 100% on-device Apple Vision OCR</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-title">No Ads or Tracking</div>
+            <div class="pillar-desc">Zero ad or analytics SDKs (NSPrivacyTracking = false)</div>
+          </div>
+          <div class="pillar">
+            <div class="pillar-title">Opt-In Permissions</div>
+            <div class="pillar-desc">Location, IMAP, BYOK AI, and iCloud are off by default</div>
+          </div>
+        </div>
+
+        <div class="meta-grid">
+          <div class="meta-item"><strong>App Name:</strong> CardLedger (卡迹记账)</div>
+          <div class="meta-item"><strong>Bundle ID:</strong> <code>com.llhou.cardledger</code></div>
+          <div class="meta-item"><strong>Effective Date:</strong> December 5, 2026</div>
+          <div class="meta-item"><strong>Last Updated:</strong> December 5, 2026</div>
+          <div class="meta-item"><strong>Developer:</strong> <span data-bind="developerEn">CardLedger Developer</span></div>
+          <div class="meta-item"><strong>Support Email:</strong> <code data-bind="supportEmail">cardledger.app@outlook.com</code></div>
+          <div class="meta-item" data-icp-row hidden><strong>Filing No.:</strong> <span data-bind="icpFiling"></span></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">1</span>Data Processed &amp; Stored On Your Device</h2>
+        <p>All core bookkeeping data is stored locally inside your iPhone app sandbox (SwiftData store in App Group <code>group.com.cardledger.shared</code> and automatic shadow snapshots under <code>Documents/Backups/</code>):</p>
+        <ul>
+          <li><strong>Ledger &amp; Account Records:</strong> Transactions, payment accounts (issuer code, custom name, <strong>card last 4 digits only</strong>, credit limits, statement/due days, gift card balances and cost basis), recurring subscriptions, installment plans, planned expenses, and learned merchant rules. CardLedger <strong>never asks</strong> for full card numbers, CVV codes, or banking PINs.</li>
+          <li><strong>Encrypted Credentials (iOS Keychain):</strong> Optional IMAP mail passwords/app-specific passwords and third-party Decision API keys are stored exclusively in the system <code>Keychain</code>.</li>
+          <li><strong>On-Device OCR &amp; Statement Parsing:</strong> Screenshots selected via iOS's out-of-process <code>PhotosPicker</code> (without full photo library access), screenshots or alert/SMS/Wallet text passed via Apple Shortcuts, and <code>CSV</code> / <code>XLSX</code> / <code>ZIP</code> statements imported from Files are processed <strong>100% locally on your device</strong> using Apple <code>Vision</code> (<code>VNRecognizeTextRequest</code>). Images and statement files are never uploaded to developer servers.</li>
+          <li><strong>Local Notifications:</strong> Confirmation banners, card due-date reminders, and subscription renewal alerts are scheduled locally on your device via <code>UNUserNotificationCenter</code>.</li>
+          <li><strong>Accuracy Records &amp; Review File:</strong> To show how accurate automatic recording is, CardLedger records on your device the changes you make to automatic entries (keeping the value the app recognized before your change), the entries you delete and the ones you add by hand, and builds an accuracy report from them. It also writes a review file to the app's Documents folder (entries from the last 90 days with the notification, screenshot text and email content behind each). These records and the file <strong>stay on your device</strong> and leave it only when you share them yourself from <strong>Settings → Accuracy Report</strong>; deleting the app removes them.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">2</span>Optional Network &amp; Permission Features</h2>
+        <p>The following features are <strong>disabled by default</strong> and operate strictly within these boundaries only when you enable them:</p>
+
+        <h3>2.1 Real-Time Order Location (Optional, One-Shot Fix)</h3>
+        <ul>
+          <li><strong>When Triggered:</strong> Only when you enable "Capture Phone Location for Real-Time Orders" in Settings, grant iOS Location permission, and capture a <strong>live order occurring within 30 minutes</strong> (notifications, SMS, Wallet, Back-Tap screenshot shortcuts, or Quick Log). CardLedger calls <code>CLLocationManager.requestLocation()</code> (~100m accuracy) and Apple <code>MapKit</code> reverse geocoding once to tag the city or district.</li>
+          <li><strong>Strict Boundaries:</strong> Email sync, photo library imports, and batch statement imports <strong>never access location</strong>, and CardLedger <strong>never tracks your location continuously in the background</strong>. Location tags remain on your device and can be deleted per transaction or disabled anytime.</li>
+        </ul>
+
+        <h3>2.2 IMAP Email Auto-Sync (Optional, Direct TLS)</h3>
+        <ul>
+          <li><strong>Direct Connection:</strong> When you configure QQ Mail, Gmail, iCloud Mail, NetEase 163, Outlook, or custom IMAP, your iPhone connects directly to your mail provider over encrypted SSL/TLS (<code>port 993</code>) via Apple's <code>Network</code> framework—<strong>never through any proxy server</strong>.</li>
+          <li><strong>Read-Only Financial Scope:</strong> Queries only receipts, e-statements, and subscription notices for local parsing; never modifies, deletes, or sends emails.</li>
+        </ul>
+
+        <h3>2.3 Third-Party Decision API (Optional, Explicit Consent &amp; Redaction)</h3>
+        <ul>
+          <li><strong>Explicit Consent:</strong> Off by default. Enabling presents an explicit consent alert (in compliance with <a href="https://developer.apple.com/app-store/review/guidelines/" target="_blank" rel="noopener noreferrer">Apple App Review Guideline 5.1.2(i)</a>) and uses your own API key (BYOK).</li>
+          <li><strong>On-Device PII Redaction:</strong> Before transmission, <code>PIIRedactor</code> strips phone numbers, ID numbers, street addresses, and recipient names, and masks card and order numbers to their <strong>last 4 digits</strong>.</li>
+          <li><strong>Direct to Chosen Provider:</strong> Redacted snippets are sent directly from your device to your selected provider (Alibaba Cloud Bailian System One, Google Gemini Decisions, TypeSafe Jev, Laya, or OpenRouter) under that provider's privacy terms, never to the developer.</li>
+        </ul>
+
+        <h3>2.4 Anonymous Vocabulary, Core ML Model &amp; Reference FX Updates</h3>
+        <ul>
+          <li>At most once every 24 hours, CardLedger sends anonymous read-only <code>HTTPS GET</code> requests to fetch <code>Ed25519</code>-signed public vocabulary/Core ML model files and public foreign-exchange reference rates. Zero user, device, account, or transaction data is transmitted.</li>
+        </ul>
+
+        <h3>2.5 Private iCloud (CloudKit) Sync (Optional)</h3>
+        <ul>
+          <li>When enabled on a CloudKit-entitled build (or via iOS system iCloud Backup), your ledger syncs exclusively to the private CloudKit database tied to your Apple ID under <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple's Privacy Policy</a>. The developer has no access to your private iCloud data.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">3</span>Data Sharing &amp; Transfers</h2>
+        <ul>
+          <li><strong>No Sale or Sharing:</strong> Because we collect no personal financial data, we never sell, rent, share, or disclose your personal data to third parties.</li>
+          <li><strong>In-App Purchases:</strong> If you buy a paid feature, payment is handled entirely by the Apple App Store. The developer never receives your card, payment account or Apple Account details; the app only reads the purchase record through Apple's StoreKit to unlock the feature.</li>
+          <li><strong>User-Initiated Direct Connections Only:</strong> Network connections to mail servers, AI providers, or Apple iCloud occur solely on your device when explicitly configured by you.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">4</span>Your Rights: Export, Revocation &amp; Deletion</h2>
+        <ul>
+          <li><strong>Access, Edit &amp; Delete:</strong> View, edit, or swipe-to-delete any transaction, account, subscription, or merchant rule directly inside the app.</li>
+          <li><strong>Full Data Portability:</strong> Export your complete structured ledger as a <code>JSON</code> file anytime under <strong>Settings → Backup &amp; Auto-Recovery</strong>.</li>
+          <li><strong>Revoke Permissions &amp; Credentials:</strong> Disable Real-Time Order Location, delete connected IMAP mailboxes (immediately purging their <code>Keychain</code> passwords), disable Decision API and clear saved keys in Settings, or revoke permissions in <strong>iOS Settings → Privacy &amp; Security</strong>.</li>
+          <li><strong>Complete Deletion:</strong> Delete local backup snapshots in Backup &amp; Auto-Recovery, and uninstall CardLedger to permanently remove all local sandbox data. If iCloud Sync was enabled, manage or delete cloud data under <strong>iOS Settings → Apple Account → iCloud → Manage Storage</strong>.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">5</span>Children's Privacy &amp; Policy Updates</h2>
+        <p>CardLedger is a personal finance utility intended for adult users and does not knowingly collect personal information from children under 14 (or the applicable age of digital consent).</p>
+        <p>Material changes to our data practices will be reflected by updating the "Last Updated" date on this page and inside <strong>Settings → About &amp; Privacy → Privacy Policy</strong>, with fresh explicit consent obtained before enabling any new external data transmission.</p>
+      </section>
+
+      <section class="card">
+        <h2><span class="sec-num">6</span>Contact Us</h2>
+        <p>For privacy inquiries, feedback, or technical support, reach out via <strong>Settings → About &amp; Privacy → Support &amp; Feedback</strong> in the app or email us below. We respond within <strong>15 business days</strong>:</p>
+        <div class="contact-box">
+          <span><strong>Support &amp; Privacy Email:</strong> <code data-bind="supportEmail">cardledger.app@outlook.com</code></span>
+          <button type="button" class="copy-btn" data-copy-email="en">Copy Email</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 <span data-bind="developerEn">CardLedger Developer</span> · Bundle ID <code>com.llhou.cardledger</code>
+  </footer>
+
+  <script id="policy-config">
+    (function () {
+      var POLICY_META = {
+        developerZh: "卡迹记账开发者",
+        developerEn: "CardLedger Developer",
+        supportEmail: "cardledger.app@outlook.com",
+        icpFiling: ""
+      };
+
+      document.querySelectorAll("[data-bind]").forEach(function (el) {
+        var key = el.getAttribute("data-bind");
+        if (POLICY_META[key]) {
+          el.textContent = POLICY_META[key];
+        }
+      });
+
+      if (POLICY_META.icpFiling && POLICY_META.icpFiling.trim() !== "") {
+        document.querySelectorAll("[data-icp-row]").forEach(function (row) {
+          row.hidden = false;
+        });
+      }
+
+      function setLang(lang) {
+        var normalized = lang === "en" ? "en" : "zh";
+        document.documentElement.lang = normalized === "en" ? "en" : "zh-CN";
+        document.querySelectorAll("[data-lang-panel]").forEach(function (panel) {
+          panel.hidden = panel.getAttribute("data-lang-panel") !== normalized;
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-set-lang") === normalized ? "true" : "false");
+        });
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var queryLang = (params.get("lang") || "").toLowerCase();
+      var hashLang = (window.location.hash || "").replace("#", "").toLowerCase();
+      if (queryLang === "en" || hashLang === "en") {
+        setLang("en");
+      } else if (queryLang === "zh" || hashLang === "zh") {
+        setLang("zh");
+      } else if ((navigator.language || "").toLowerCase().indexOf("zh") !== 0) {
+        setLang("en");
+      }
+
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var next = btn.getAttribute("data-set-lang");
+          setLang(next);
+          if (history.replaceState) {
+            history.replaceState(null, "", "#" + next);
+          }
+        });
+      });
+
+      function fallbackCopy(text) {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          return ok;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+        btn.dataset.originalLabel = btn.textContent;
+        var resetTimer = null;
+        function showFeedback(copied, isEn) {
+          if (resetTimer) { clearTimeout(resetTimer); }
+          btn.textContent = copied
+            ? (isEn ? "Copied!" : "已复制")
+            : (isEn ? "Copy failed" : "复制失败");
+          resetTimer = setTimeout(function () {
+            btn.textContent = btn.dataset.originalLabel;
+            resetTimer = null;
+          }, 1800);
+        }
+        btn.addEventListener("click", function () {
+          var isEn = btn.getAttribute("data-copy-email") === "en";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(POLICY_META.supportEmail).then(function () {
+              showFeedback(true, isEn);
+            }).catch(function () {
+              showFeedback(fallbackCopy(POLICY_META.supportEmail), isEn);
+            });
+          } else {
+            showFeedback(fallbackCopy(POLICY_META.supportEmail), isEn);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
